@@ -13,7 +13,7 @@ TMP_FILE="$OUTPUT_FILE.tmp"
 mkdir -p "$DATA_DIR"
 
 echo "Téléchargement des prix des carburants..."
-if curl --fail --silent --show-error --location \
+if curl --fail --silent --show-error --location --compressed \
         --retry 3 --retry-delay 5 --max-time 120 \
         --output "$TMP_FILE" "$API_URL"; then
     mv "$TMP_FILE" "$OUTPUT_FILE"
