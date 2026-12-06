@@ -1,0 +1,44 @@
+/* Fond de la page */
+.stApp { background-color: #eef3fb; }
+
+/* Titre et sous-titre */
+.titre { font-size: 2.6rem; font-weight: 800; color: #0f1b3d; line-height: 1.15; }
+.titre span { color: #2f5be0; }
+.source { color: #5b6478; margin-bottom: 1rem; }
+
+/* Blocs blancs (les conteneurs Streamlit dont la clé commence par "bloc") */
+[class*="st-key-bloc"] {
+    background: white;
+    border: 1px solid #e3e8f2;
+    border-radius: 16px;
+    padding: 1.2rem;
+}
+
+/* En-têtes de section : "01 RECHERCHE" */
+.section { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.15em; color: #2f5be0; text-transform: uppercase; }
+.section b { color: #0f1b3d; margin-right: 0.6rem; }
+
+/* Cartes "la moins chère / la plus chère" */
+.extreme { border: 1px solid #e3e8f2; border-left: 6px solid; border-radius: 12px; padding: 0.9rem 1rem; height: 100%; }
+.extreme.vert { border-left-color: #3f9b4c; }
+.extreme.rouge { border-left-color: #d0352b; }
+.badge { font-size: 0.8rem; font-weight: 600; padding: 0.15rem 0.6rem; border-radius: 999px; }
+.vert .badge { background: #e3f4e5; color: #2f7d3a; }
+.rouge .badge { background: #fbe4e2; color: #b42a21; }
+.extreme .prix { float: right; font-size: 1.4rem; font-weight: 800; }
+.vert .prix { color: #3f9b4c; }
+.rouge .prix { color: #d0352b; }
+.extreme .adresse { font-weight: 700; color: #0f1b3d; margin-top: 0.7rem; }
+
+/* Vignettes de la liste des stations */
+.station { display: flex; justify-content: space-between; align-items: center; background: #f3f5f9; border-radius: 12px; padding: 0.7rem 1rem; margin-bottom: 0.5rem; }
+.station .adresse { font-weight: 600; color: #0f1b3d; font-size: 0.95rem; }
+.station .prix { font-weight: 700; font-size: 1.05rem; white-space: nowrap; margin-left: 1rem; }
+
+/* Textes secondaires et liens */
+.detail { color: #5b6478; font-size: 0.88rem; }
+.detail a { color: #2f5be0; text-decoration: none; }
+
+/* Légende de la carte */
+.legende { font-size: 0.9rem; margin-bottom: 0.4rem; }
+.legende span { margin-right: 1.2rem; }
