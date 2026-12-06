@@ -53,13 +53,15 @@ def ajouter_couleurs(stations, carburant):
 def carte_extreme(station, carburant, plus_chere):
     """Encadré 'La moins chère' (vert) ou 'La plus chère' (rouge)."""
     classe, badge = ("rouge", "La plus chère") if plus_chere else ("vert", "La moins chère")
+    prix = f"{station[carburant]:.3f}".replace(".", ",")
     return (
         f'<div class="extreme {classe}">'
+        '<div class="entete">'
+        f'<span class="prix">{prix}<small>€/L</small></span>'
         f'<span class="badge">{badge}</span>'
-        f'<span class="prix">{format_prix(station[carburant])}</span>'
-        f'<div class="adresse">{escape(str(station["adresse"]))}</div>'
-        f'<div class="detail">{escape(str(station["cp"]))} {escape(str(station["ville"]))}'
-        f" · {lien_itineraire(station)}</div>"
+        "</div>"
+        f'<div class="ligne">{escape(str(station["adresse"]))}</div>'
+        f'<div class="ligne">{escape(str(station["ville"]))} {escape(str(station["cp"]))}</div>'
         "</div>"
     )
 
@@ -76,6 +78,20 @@ def vignette_station(station, carburant):
         "</div>"
     )
 
+def fiche_popup(station, carburant):
+    """Fiche affichée quand on clique sur un point de la carte (même contenu que la vignette).
+
+    La carte est dans un cadre séparé qui ne voit pas style.css : on met donc le style directement.
+    """
+    return (
+        '<div style="font-family: sans-serif; min-width: 210px;">'
+        f'<div style="font-weight: 700; color: #0f1b3d;">{escape(str(station["adresse"]))}</div>'
+        f'<div style="color: #5b6478; font-size: 12px; margin: 4px 0;">'
+        f'{escape(str(station["cp"]))} {escape(str(station["ville"]))} · à {station["distance_km"]:.1f} km</div>'
+        f'<div style="font-weight: 700; font-size: 15px; color: {station["couleur"]};">{format_prix(station[carburant])}</div>'
+        f"{lien_itineraire(station)}"
+        "</div>"
+    )
 
 def legende():
     """Légende des couleurs au-dessus de la carte."""
@@ -106,7 +122,8 @@ def carte_stations(stations, carburant, latitude, longitude, rayon_km):
             fill=True,
             fill_color=station["couleur"],
             fill_opacity=1,
-            tooltip=f"{format_prix(station[carburant])} · {escape(str(station['adresse']))}",
+            tooltip=format_prix(station[carburant]),  # au survol : le prix
+            popup=folium.Popup(fiche_popup(station, carburant), max_width=300),  # au clic : la fiche
         ).add_to(carte)
 
     # Cadrer la carte sur le cercle de recherche (1° de latitude ≈ 111 km)

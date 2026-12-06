@@ -43,17 +43,24 @@ col_recherche, col_jour = st.columns([3, 2])
 
 with col_recherche, st.container(key="bloc_recherche"):
     st.markdown('<div class="section"><b>01</b>Recherche</div>', unsafe_allow_html=True)
-    col_saisie, col_bouton = st.columns([4, 1], vertical_alignment="bottom")
-    recherche = col_saisie.text_input("Ville ou code postal", placeholder="ex. Tours ou 37000")
-    if col_bouton.button("Rechercher", type="primary", width="stretch"):
+    with st.form("formulaire_recherche", border=False):
+        st.markdown("**Adresse, ville ou code postal**")
+        with st.container(key="barre_recherche"):
+            col_saisie, col_bouton = st.columns([4, 1], vertical_alignment="center")
+            recherche = col_saisie.text_input(
+                "Recherche", placeholder="ex. 12 rue Nationale Tours, Tours ou 37000",
+                icon=":material/search:", label_visibility="collapsed",
+            )
+            lancer = col_bouton.form_submit_button("Rechercher", type="primary", width="stretch")
+    if lancer:
         try:
             st.session_state["lieu"] = geocoder(recherche) if recherche.strip() else None
             if st.session_state["lieu"] is None:
-                st.warning("Ville ou code postal introuvable.")
+                st.warning("Adresse, ville ou code postal introuvable.")
         except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
             st.error("Le service de géocodage ne répond pas, réessaie dans un instant.")
 
-    col_carburant, col_rayon = st.columns([3, 2])
+    col_carburant, col_rayon = st.columns([2, 1])
     carburant = col_carburant.segmented_control("Type de carburant", CARBURANTS, default="Gazole")
     carburant = carburant or "Gazole"  # si on désélectionne tout, on revient au gazole
     rayon_km = col_rayon.slider("Rayon de recherche (km)", 1, 50, 10)
@@ -91,7 +98,7 @@ with col_liste, st.container(key="bloc_liste"):
         for _, station in stations.iterrows():
             st.markdown(vignette_station(station, carburant), unsafe_allow_html=True)
 
-with col_carte:
+with col_carte, st.container(key="bloc_carte"):
     st.markdown(legende(), unsafe_allow_html=True)
     carte = carte_stations(stations, carburant, latitude, longitude, rayon_km)
-    st_folium(carte, height=640, use_container_width=True, returned_objects=[], key="carte")
+    st_folium(carte, height=500, use_container_width=True, returned_objects=[], key="carte")

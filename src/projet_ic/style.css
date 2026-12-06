@@ -3,7 +3,10 @@
 
 /* Titre et sous-titre */
 .titre { font-size: 2.6rem; font-weight: 800; color: #0f1b3d; line-height: 1.15; }
-.titre span { color: #2f5be0; }
+.titre span {
+    color: #2f5be0;
+    box-shadow: inset 0 -0.22em #dbe5fb;  /* le surlignage bleu pâle sous les mots */
+}
 .source { color: #5b6478; margin-bottom: 1rem; }
 
 /* Blocs blancs (les conteneurs Streamlit dont la clé commence par "bloc") */
@@ -14,21 +17,37 @@
     padding: 1.2rem;
 }
 
+/* Les deux blocs du haut ont la même hauteur */
+[data-testid="stColumn"] > [data-testid="stVerticalBlock"]:has(.st-key-bloc_recherche, .st-key-bloc_jour) { height: 100%; }
+[data-testid="stLayoutWrapper"]:has(> .st-key-bloc_recherche, > .st-key-bloc_jour) { flex: 1; }
+
+/* Barre de recherche : la loupe, le champ et le bouton dans un seul cadre */
+.st-key-barre_recherche {
+    border: 1px solid #d6deeb;
+    border-radius: 12px;
+    padding: 0.3rem 0.3rem 0.3rem 0.6rem;
+}
+.st-key-barre_recherche [data-testid="stTextInputRootElement"] {
+    border: none;
+    background: transparent;
+}
+.st-key-barre_recherche [data-testid="InputInstructions"] { display: none; }  /* cache "Press Enter to submit" */
+
 /* En-têtes de section : "01 RECHERCHE" */
 .section { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.15em; color: #2f5be0; text-transform: uppercase; }
 .section b { color: #0f1b3d; margin-right: 0.6rem; }
 
 /* Cartes "la moins chère / la plus chère" */
-.extreme { border: 1px solid #e3e8f2; border-left: 6px solid; border-radius: 12px; padding: 0.9rem 1rem; height: 100%; }
-.extreme.vert { border-left-color: #3f9b4c; }
-.extreme.rouge { border-left-color: #d0352b; }
-.badge { font-size: 0.8rem; font-weight: 600; padding: 0.15rem 0.6rem; border-radius: 999px; }
-.vert .badge { background: #e3f4e5; color: #2f7d3a; }
-.rouge .badge { background: #fbe4e2; color: #b42a21; }
-.extreme .prix { float: right; font-size: 1.4rem; font-weight: 800; }
+.extreme { height: 100%; background: white; border: 1px solid #e3e8f2; border-radius: 14px; padding: 1rem 1.2rem; box-shadow: 0 1px 3px rgba(15, 27, 61, 0.06); }
+.extreme .entete { display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; margin-bottom: 0.6rem; }
+.extreme .prix { font-size: 1.6rem; font-weight: 800; }
+.extreme .prix small { font-size: 1rem; font-weight: 600; color: #9aa3b5; margin-left: 0.3rem; }
 .vert .prix { color: #3f9b4c; }
 .rouge .prix { color: #d0352b; }
-.extreme .adresse { font-weight: 700; color: #0f1b3d; margin-top: 0.7rem; }
+.badge { white-space: nowrap; font-size: 0.8rem; font-weight: 700; color: white; padding: 0.15rem 0.7rem; border-radius: 999px; }
+.vert .badge { background: #3f9b4c; }
+.rouge .badge { background: #d0352b; }
+.extreme .ligne { color: #5b6478; font-size: 0.92rem; text-transform: uppercase; line-height: 1.7; }
 
 /* Vignettes de la liste des stations */
 .station { display: flex; justify-content: space-between; align-items: center; background: #f3f5f9; border-radius: 12px; padding: 0.7rem 1rem; margin-bottom: 0.5rem; }
