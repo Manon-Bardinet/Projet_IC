@@ -5,7 +5,6 @@
 .titre { font-size: 2.6rem; font-weight: 800; color: #0f1b3d; line-height: 1.15; }
 .titre span {
     color: #2f5be0;
-    box-shadow: inset 0 -0.22em #dbe5fb;  /* le surlignage bleu pâle sous les mots */
 }
 .source { color: #5b6478; margin-bottom: 1rem; }
 
@@ -13,18 +12,18 @@
 [class*="st-key-bloc"] {
     background: white;
     border: 1px solid #e3e8f2;
-    border-radius: 16px;
+    border-radius: 4px;
     padding: 1.2rem;
 }
 
-/* Les deux blocs du haut ont la même hauteur */
-[data-testid="stColumn"] > [data-testid="stVerticalBlock"]:has(.st-key-bloc_recherche, .st-key-bloc_jour) { height: 100%; }
-[data-testid="stLayoutWrapper"]:has(> .st-key-bloc_recherche, > .st-key-bloc_jour) { flex: 1; }
+/* Les blocs côte à côte ont la même hauteur (recherche / stations du jour, liste / carte) */
+[data-testid="stColumn"] > [data-testid="stVerticalBlock"]:has(> [data-testid="stLayoutWrapper"] > [class*="st-key-bloc"]) { height: 100%; }
+[data-testid="stLayoutWrapper"]:has(> [class*="st-key-bloc"]) { flex: 1; }
 
 /* Barre de recherche : la loupe, le champ et le bouton dans un seul cadre */
 .st-key-barre_recherche {
     border: 1px solid #d6deeb;
-    border-radius: 12px;
+    border-radius: 4px;
     padding: 0.3rem 0.3rem 0.3rem 0.6rem;
 }
 .st-key-barre_recherche [data-testid="stTextInputRootElement"] {
@@ -33,24 +32,20 @@
 }
 .st-key-barre_recherche [data-testid="InputInstructions"] { display: none; }  /* cache "Press Enter to submit" */
 
-/* En-têtes de section : "01 RECHERCHE" */
-.section { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.15em; color: #2f5be0; text-transform: uppercase; }
-.section b { color: #0f1b3d; margin-right: 0.6rem; }
-
 /* Cartes "la moins chère / la plus chère" */
-.extreme { height: 100%; background: white; border: 1px solid #e3e8f2; border-radius: 14px; padding: 1rem 1.2rem; box-shadow: 0 1px 3px rgba(15, 27, 61, 0.06); }
-.extreme .entete { display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; margin-bottom: 0.6rem; }
-.extreme .prix { font-size: 1.6rem; font-weight: 800; }
-.extreme .prix small { font-size: 1rem; font-weight: 600; color: #9aa3b5; margin-left: 0.3rem; }
+.extreme { height: 100%; background: white; border: 1px solid #e3e8f2; border-radius: 4px; padding: 0.9rem 1rem; box-shadow: 0 1px 3px rgba(15, 27, 61, 0.06); }
+.extreme .entete { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; margin-bottom: 0.5rem; }
+.extreme .prix { font-size: 1.25rem; font-weight: 800; white-space: nowrap; }
+.extreme .prix small { font-size: 0.8rem; font-weight: 600; color: #9aa3b5; margin-left: 0.3rem; }
 .vert .prix { color: #3f9b4c; }
 .rouge .prix { color: #d0352b; }
-.badge { white-space: nowrap; font-size: 0.8rem; font-weight: 700; color: white; padding: 0.15rem 0.7rem; border-radius: 999px; }
+.badge { white-space: nowrap; font-size: 0.68rem; font-weight: 700; color: white; padding: 0.1rem 0.5rem; border-radius: 999px; }
 .vert .badge { background: #3f9b4c; }
 .rouge .badge { background: #d0352b; }
-.extreme .ligne { color: #5b6478; font-size: 0.92rem; text-transform: uppercase; line-height: 1.7; }
+.extreme .ligne { color: #5b6478; font-size: 0.85rem; text-transform: uppercase; line-height: 1.7; }
 
 /* Vignettes de la liste des stations */
-.station { display: flex; justify-content: space-between; align-items: center; background: #f3f5f9; border-radius: 12px; padding: 0.7rem 1rem; margin-bottom: 0.5rem; }
+.station { display: flex; justify-content: space-between; align-items: center; background: #f3f5f9; border-radius: 4px; padding: 0.7rem 1rem; margin-bottom: 0.5rem; }
 .station .adresse { font-weight: 600; color: #0f1b3d; font-size: 0.95rem; }
 .station .prix { font-weight: 700; font-size: 1.05rem; white-space: nowrap; margin-left: 1rem; }
 
@@ -58,6 +53,6 @@
 .detail { color: #5b6478; font-size: 0.88rem; }
 .detail a { color: #2f5be0; text-decoration: none; }
 
-/* Légende de la carte */
-.legende { font-size: 0.9rem; margin-bottom: 0.4rem; }
-.legende span { margin-right: 1.2rem; }
+/* Bloc de la carte : la carte remplit tout le bloc, sans marge */
+.st-key-bloc_carte { padding: 0; overflow: hidden; background: transparent; border: none; }
+.st-key-bloc_carte iframe { display: block; }  /* évite une petite marge sous la carte */

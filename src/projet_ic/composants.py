@@ -78,8 +78,9 @@ def vignette_station(station, carburant):
         "</div>"
     )
 
-def fiche_popup(station, carburant):
-    """Fiche affichée quand on clique sur un point de la carte (même contenu que la vignette).
+
+def fiche_station(station, carburant):
+    """Fiche affichée au survol d'un point de la carte (même contenu que la vignette).
 
     La carte est dans un cadre séparé qui ne voit pas style.css : on met donc le style directement.
     """
@@ -89,23 +90,26 @@ def fiche_popup(station, carburant):
         f'<div style="color: #5b6478; font-size: 12px; margin: 4px 0;">'
         f'{escape(str(station["cp"]))} {escape(str(station["ville"]))} · à {station["distance_km"]:.1f} km</div>'
         f'<div style="font-weight: 700; font-size: 15px; color: {station["couleur"]};">{format_prix(station[carburant])}</div>'
-        f"{lien_itineraire(station)}"
         "</div>"
     )
 
+
 def legende():
-    """Légende des couleurs au-dessus de la carte."""
+    """Légende des couleurs, posée en haut à gauche sur la carte (style écrit directement, comme pour la fiche)."""
+    pastille = '<span style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: {}; margin: 0 6px 0 14px;"></span>'
     return (
-        '<div class="legende">'
-        f'<span><b style="color:{VERT}">●</b> Prix bas</span>'
-        f'<span><b style="color:{ORANGE}">●</b> Prix moyen</span>'
-        f'<span><b style="color:{ROUGE}">●</b> Prix élevé</span>'
+        '<div style="position: absolute; top: 12px; left: 60px; z-index: 1000;'
+        " background: white; border-radius: 4px; padding: 6px 14px 6px 0;"
+        ' box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2); font-family: sans-serif; font-size: 13px;">'
+        f"{pastille.format(VERT)}Prix bas"
+        f"{pastille.format(ORANGE)}Prix moyen"
+        f"{pastille.format(ROUGE)}Prix élevé"
         "</div>"
     )
 
 
 def carte_stations(stations, carburant, latitude, longitude, rayon_km):
-    """Carte avec un petit point coloré par station ; le prix s'affiche au survol."""
+    """Carte avec un petit point coloré par station ; sa fiche s'affiche au survol."""
     carte = folium.Map(location=[latitude, longitude], tiles="OpenStreetMap")
 
     # Le cercle du rayon de recherche et le point recherché (en bleu)
@@ -122,9 +126,11 @@ def carte_stations(stations, carburant, latitude, longitude, rayon_km):
             fill=True,
             fill_color=station["couleur"],
             fill_opacity=1,
-            tooltip=format_prix(station[carburant]),  # au survol : le prix
-            popup=folium.Popup(fiche_popup(station, carburant), max_width=300),  # au clic : la fiche
+            tooltip=fiche_station(station, carburant),  # la fiche s'affiche au survol
         ).add_to(carte)
+
+    # La légende, posée sur la carte
+    carte.get_root().html.add_child(folium.Element(legende()))
 
     # Cadrer la carte sur le cercle de recherche (1° de latitude ≈ 111 km)
     d_lat = rayon_km / 111

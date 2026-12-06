@@ -10,7 +10,6 @@ from projet_ic.composants import (
     carte_extreme,
     carte_stations,
     charger_css,
-    legende,
     vignette_station,
 )
 from projet_ic.data_loader import CARBURANTS, DATA_FILE, charger_stations, extremes_france
@@ -42,9 +41,8 @@ df = donnees()
 col_recherche, col_jour = st.columns([3, 2])
 
 with col_recherche, st.container(key="bloc_recherche"):
-    st.markdown('<div class="section"><b>01</b>Recherche</div>', unsafe_allow_html=True)
     with st.form("formulaire_recherche", border=False):
-        st.markdown("**Adresse, ville ou code postal**")
+        st.markdown("**Adresse**")
         with st.container(key="barre_recherche"):
             col_saisie, col_bouton = st.columns([4, 1], vertical_alignment="center")
             recherche = col_saisie.text_input(
@@ -66,13 +64,13 @@ with col_recherche, st.container(key="bloc_recherche"):
     rayon_km = col_rayon.slider("Rayon de recherche (km)", 1, 50, 10)
 
 with col_jour, st.container(key="bloc_jour"):
-    st.markdown('<div class="section"><b>02</b>Les stations du jour</div>', unsafe_allow_html=True)
+    st.markdown("**Les stations du jour**")
     moins_chere, plus_chere = extremes_france(df, carburant)
     col_vert, col_rouge = st.columns(2)
     col_vert.markdown(carte_extreme(moins_chere, carburant, plus_chere=False), unsafe_allow_html=True)
     col_rouge.markdown(carte_extreme(plus_chere, carburant, plus_chere=True), unsafe_allow_html=True)
     st.caption(f"Dans toute la France, pour le {carburant}.")
-
+ 
 # ---------- Ligne 2 : liste des stations et carte ----------
 lieu = st.session_state.get("lieu")
 if lieu is None:
@@ -92,13 +90,12 @@ with col_liste, st.container(key="bloc_liste"):
         tri="distance" if tri == "Le plus près" else "prix",
     )
     stations = ajouter_couleurs(stations, carburant)
-    col_titre.markdown(f"#### {len(stations)} stations trouvées")
+    col_titre.markdown(f"**{len(stations)} stations trouvées**")
     st.caption(f"Autour de {nom}, dans un rayon de {rayon_km} km")
-    with st.container(height=560, border=False):
+    with st.container(height=440, border=False):
         for _, station in stations.iterrows():
             st.markdown(vignette_station(station, carburant), unsafe_allow_html=True)
 
 with col_carte, st.container(key="bloc_carte"):
-    st.markdown(legende(), unsafe_allow_html=True)
     carte = carte_stations(stations, carburant, latitude, longitude, rayon_km)
-    st_folium(carte, height=500, use_container_width=True, returned_objects=[], key="carte")
+    st_folium(carte, height=570, use_container_width=True, returned_objects=[], key="carte")
