@@ -610,15 +610,15 @@ name = "projet-ic"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "numpy" },
     { name = "pandas" },
-    { name = "requests" },
     { name = "streamlit" },
 ]
 
 [package.metadata]
 requires-dist = [
+    { name = "numpy", specifier = ">=2.5.5" },
     { name = "pandas", specifier = ">=3.1.2" },
-    { name = "requests", specifier = ">=2.34.2" },
     { name = "streamlit", specifier = ">=1.68.0" },
 ]
 
