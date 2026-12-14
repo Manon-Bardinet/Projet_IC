@@ -5,3 +5,4 @@ __pycache__
 data/*.json
 data/*.tmp
 .DS_Store
+log/

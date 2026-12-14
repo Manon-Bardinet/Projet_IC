@@ -23,4 +23,5 @@ PID_MAJ=$!
 trap 'kill "$PID_MAJ" 2> /dev/null' EXIT
 
 echo "Application disponible sur http://localhost:$PORT"
-uv run streamlit run src/projet_ic/main.py --server.port="$PORT"
+mkdir -p log
+uv run streamlit run src/projet_ic/main.py --server.port="$PORT" 2>&1 | tee -a log/webapp.log
