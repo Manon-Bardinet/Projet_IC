@@ -14,7 +14,7 @@ RAYON_TERRE_KM = 6371
 def geocoder(recherche):
     """Renvoie (latitude, longitude, nom) d'une ville ou d'un code postal, ou None si introuvable."""
     resultat = subprocess.run(
-        [str(SCRIPT_GEOCODAGE), recherche],
+        ["bash", str(SCRIPT_GEOCODAGE), recherche],
         capture_output=True, text=True, check=True, timeout=15,
     )
     resultats = json.loads(resultat.stdout)["features"]
