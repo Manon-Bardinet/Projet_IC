@@ -14,6 +14,18 @@ Puis ouvrir http://localhost:8501.
 
 L'image est construite et publiée automatiquement par la CI à chaque push sur `main`, pour les processeurs Intel/AMD (amd64) et ARM (arm64 : Mac M1/M2/M3, Raspberry Pi).
 
+## Lancer sans Docker
+
+Prérequis : [uv](https://docs.astral.sh/uv/getting-started/installation/) et curl.
+
+| Système | Terminal à utiliser | Commandes |
+|---|---|---|
+| Linux | Terminal | `./install.sh` puis `./run.sh` |
+| macOS | Terminal | `./install.sh` puis `./run.sh` |
+| Windows | Git Bash | `bash install.sh` puis `bash run.sh` |
+
+L'application est alors disponible sur http://localhost:8501. Les prix sont mis à jour toutes les heures (modifiable avec la variable `REFRESH_INTERVAL`, en secondes) et le port peut être changé avec `PORT`, par exemple `PORT=8080 ./run.sh`.
+
 ## Fonctionnalités
 
 - Recherche par adresse, ville ou code postal
