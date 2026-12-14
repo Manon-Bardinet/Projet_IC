@@ -78,3 +78,28 @@ Dockerfile, docker-compose.yml
 - Prix : Prix des carburants en France, flux instantané v2 (data.economie.gouv.fr)
 - Géocodage : API de géocodage de la Géoplateforme (IGN)
 - Fond de carte : © contributeurs OpenStreetMap
+
+
+## Comment ça marche
+
+1. **Récupération des prix** : `scripts/fetch_prices.sh` télécharge le flux instantané des prix des carburants (data.economie.gouv.fr) dans `data/stations.json`. Le fichier est d'abord écrit dans un `.tmp`, puis remplacé seulement si le téléchargement a réussi : en cas de panne de l'API, on garde les dernières données.
+2. **Mise à jour automatique** : le script est relancé toutes les heures en arrière-plan (`run.sh` sans Docker, `entrypoint.sh` dans Docker), car les prix changent en continu.
+3. **Recherche d'un lieu** : `scripts/geocode.sh` interroge l'API de géocodage de l'IGN (Géoplateforme) pour transformer une adresse, une ville ou un code postal en coordonnées.
+4. **Calcul** : Python lit le JSON, calcule la distance à vol d'oiseau de chaque station (formule de haversine), garde celles dans le rayon choisi et les trie par prix ou par distance.
+5. **Affichage** : Streamlit affiche la liste, la carte (folium) et les stations la plus chère et la moins chère de France.
+
+Les appels aux API sont faits uniquement en bash ; Python ne fait que lire et calculer.
+
+## Limites
+
+- Les distances sont à vol d'oiseau, pas par la route.
+- Les prix sont ceux déclarés par les stations : certaines ne mettent pas leurs prix à jour régulièrement.
+- La recherche dépend de deux API publiques : si l'une est indisponible, l'appli affiche les dernières données connues mais ne peut pas géocoder de nouvelle adresse.
+- La France d'outre-mer est incluse dans les données mais la carte est centrée sur la métropole.
+
+## Auteurs
+
+- Manon Bardinet
+- Aïssatou Sow
+
+Projet réalisé dans le cadre du cours d'Ingénierie de code.
