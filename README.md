@@ -2,6 +2,18 @@
 
 Application web qui permet à chaque automobiliste de trouver le carburant le moins cher autour de lui et de comparer les stations-service.
 
+## Lancer l'application en une commande
+
+Prérequis : Docker (Docker Desktop sous Windows et Mac).
+
+```bash
+docker run -p 8501:8501 ghcr.io/manon-bardinet/projet_ic:latest
+```
+
+Puis ouvrir http://localhost:8501.
+
+L'image est construite et publiée automatiquement par la CI à chaque push sur `main`, pour les processeurs Intel/AMD (amd64) et ARM (arm64 : Mac M1/M2/M3, Raspberry Pi).
+
 ## Fonctionnalités
 
 - Recherche par adresse, ville ou code postal
