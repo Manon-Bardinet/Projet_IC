@@ -48,8 +48,8 @@ Les données sont téléchargées automatiquement au démarrage. Si le télécha
 1. Prérequis : [uv](https://docs.astral.sh/uv/getting-started/installation/) doit être installé. Sous Windows, toutes les commandes se lancent dans Git Bash.
 2. Cloner le dépôt et entrer dans le dossier :
    ```bash
-   git clone https://github.com/Manon-Bardinet/Projet_Ingenierie_de_Code.git
-   cd Projet_Ingenierie_de_Code
+   git clone https://github.com/Manon-Bardinet/Projet_IC.git
+   cd Projet_IC
    ```
 3. Installer l'application (une seule fois) :
    ```bash
