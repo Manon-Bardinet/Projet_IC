@@ -26,7 +26,7 @@ def donnees():
 # ---------- En-tête ----------
 st.markdown(
     '<div class="titre">Trouver la meilleure station pour un <span>carburant moins cher</span></div>'
-    '<div class="source">Source : prix-carburants.gouv.fr, données ouvertes.</div>',
+    '<div class="source">Source : data.economie.gouv.fr (Ministère de l\'Économie), données ouvertes.</div>',
     unsafe_allow_html=True,
 )
 
