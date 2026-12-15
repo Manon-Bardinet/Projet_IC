@@ -1,9 +1,17 @@
+# CI/CD : à chaque push (ou pull request) sur main, GitHub lance ces étapes sur un serveur Linux.
+#   1) tests   : installe les librairies avec uv, lance pytest et vérifie les scripts bash
+#   2) docker  : construit l'image, la démarre et vérifie qu'elle répond sur /_stcore/health,
+#                puis la publie sur Docker Hub (seulement sur main, si le secret DOCKERHUB_TOKEN est configuré)
 name: CI
 
 on:
   push:
     branches: [main]
   pull_request:
+    branches: [main]
+
+env:
+  IMAGE: manonbardinet/carburant-app
 
 jobs:
   tests:
@@ -11,19 +19,20 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
       - name: Installer les dépendances
         run: uv sync --frozen
       - name: Lancer les tests
-        run: uv run pytest
+        run: uv run pytest -v
       - name: Vérifier les scripts bash
-        run: shellcheck scripts/*.sh
+        run: shellcheck scripts/*.sh run.sh install.sh
 
   docker:
-    needs: tests
+    needs: tests                      # seulement si les tests sont passés
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
+    env:
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v5
       - uses: docker/setup-qemu-action@v4
@@ -34,11 +43,11 @@ jobs:
         with:
           context: .
           load: true
-          tags: projet-ic:test
+          tags: ${{ env.IMAGE }}:test
 
-      - name: Tester le conteneur
+      - name: Vérifier que le conteneur démarre et répond
         run: |
-          docker run -d --name app -p 8501:8501 projet-ic:test
+          docker run -d --name app -p 8501:8501 "$IMAGE:test"
           for i in $(seq 1 30); do
             if curl -fsS http://localhost:8501/_stcore/health; then
               echo " -> conteneur OK"
@@ -50,28 +59,20 @@ jobs:
           docker logs app
           exit 1
 
-      - name: Préparer le nom de l'image
-        id: meta
-        uses: docker/metadata-action@v6
-        with:
-          images: ghcr.io/${{ github.repository }}
-          tags: |
-            type=raw,value=latest
-            type=sha
-
-      - name: Se connecter à GHCR
-        if: github.event_name == 'push'
+      - name: Se connecter à Docker Hub
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push' && env.DOCKERHUB_TOKEN != ''
         uses: docker/login-action@v4
         with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+          username: manonbardinet
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: Construire (amd64 + arm64) et publier
+      - name: Construire (amd64 + arm64) et publier sur Docker Hub
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push' && env.DOCKERHUB_TOKEN != ''
         uses: docker/build-push-action@v7
         with:
           context: .
           platforms: linux/amd64,linux/arm64
-          push: ${{ github.event_name == 'push' }}
-          tags: ${{ steps.meta.outputs.tags }}
-          labels: ${{ steps.meta.outputs.labels }}
+          push: true
+          tags: |
+            ${{ env.IMAGE }}:latest
+            ${{ env.IMAGE }}:${{ github.sha }}

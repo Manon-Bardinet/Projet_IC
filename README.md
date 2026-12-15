@@ -6,9 +6,10 @@ Cette application permet aux automobilistes de trouver les stations-service les 
 2. [Données](#données)
 3. [Lancer l'application avec Docker](#lancer-lapplication-avec-docker)
 4. [Lancer l'application en local](#lancer-lapplication-en-local)
-5. [Architecture du projet](#architecture-du-projet)
-6. [Limites](#limites)
-7. [Équipe](#équipe)
+5. [Tests, CI/CD et supervision](#tests-cicd-et-supervision)
+6. [Architecture du projet](#architecture-du-projet)
+7. [Limites](#limites)
+8. [Équipe](#équipe)
 
 
 ## Principales fonctionnalités 
@@ -47,8 +48,8 @@ Les données sont téléchargées automatiquement au démarrage. Si le télécha
 1. Prérequis : [uv](https://docs.astral.sh/uv/getting-started/installation/) doit être installé. Sous Windows, toutes les commandes se lancent dans Git Bash.
 2. Cloner le dépôt et entrer dans le dossier :
    ```bash
-   git clone https://github.com/Manon-Bardinet/Projet_IC.git
-   cd Projet_IC
+   git clone https://github.com/Manon-Bardinet/Projet_Ingenierie_de_Code.git
+   cd Projet_Ingenierie_de_Code
    ```
 3. Installer l'application (une seule fois) :
    ```bash
@@ -63,6 +64,23 @@ Les données sont téléchargées automatiquement au démarrage. Si le télécha
 6. Pour arrêter l'application : `Ctrl + C`.
 
 
+## Tests, CI/CD et supervision
+
+```bash
+uv run pytest
+```
+Les tests (`tests/`) vérifient le chargement des données, le calcul des distances, le géocodage et l'affichage. Ils n'ont pas besoin d'Internet : l'API de géocodage est remplacée par une fausse réponse.
+
+**CI/CD (GitHub Actions, `.github/workflows/ci.yml`)** : à chaque push sur `main`, GitHub
+1. lance les tests et vérifie les scripts bash avec shellcheck ;
+2. s'ils passent, construit l'image Docker, la démarre et vérifie qu'elle répond sur `/_stcore/health` ;
+3. publie l'image (amd64 et arm64) sur [Docker Hub](https://hub.docker.com/r/manonbardinet/carburant-app), seulement si le secret `DOCKERHUB_TOKEN` est configuré (GitHub -> Settings -> Secrets and variables -> Actions).
+
+Le résultat est visible dans l'onglet **Actions** du dépôt.
+
+**Supervision** : Docker appelle `/_stcore/health` toutes les 30 s (`HEALTHCHECK` du `Dockerfile`) : `docker ps` affiche `healthy` ou `unhealthy`. Les journaux sont dans `log/` : un fichier par téléchargement des prix (`collect_*.log`, gardés 7 jours) et `webapp.log` pour l'application.
+
+
 ## Architecture du projet
 ```
 .
@@ -74,7 +92,7 @@ Les données sont téléchargées automatiquement au démarrage. Si le télécha
 │   └── style.css
 ├── scripts/
 │   ├── collect.sh
-│   ├── locate.sh
+│   └── locate.sh
 ├── tests/
 │   ├── test_data_loader.py
 │   ├── test_geo.py
@@ -87,6 +105,7 @@ Les données sont téléchargées automatiquement au démarrage. Si le télécha
 ├── install.sh
 ├── run.sh
 ├── Dockerfile
+├── .dockerignore
 ├── pyproject.toml
 ├── uv.lock
 └── DICTIONNAIRE_DONNEES.md

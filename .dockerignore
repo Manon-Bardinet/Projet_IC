@@ -1,10 +1,9 @@
 .venv
 .git
-__pycache__
-*.pyc
+**/__pycache__
+**/*.pyc
 data/*.json
 data/*.tmp
-.DS_Store
+**/.DS_Store
 log/
-
 .pytest_cache/

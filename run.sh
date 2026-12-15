@@ -2,7 +2,7 @@
 # Lance l'application (en local ou dans Docker) et met à jour les prix en arrière-plan.
 set -uo pipefail
 
-cd "$(dirname "$0")"
+cd "$(dirname "$0")" || exit 1
 
 INTERVALLE="${REFRESH_INTERVAL:-3600}"   # secondes entre deux mises à jour (3600 = 1 h)
 PORT="${PORT:-8501}"
