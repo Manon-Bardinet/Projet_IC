@@ -1,4 +1,11 @@
-"""Lecture et préparation des données des stations-service."""
+"""
+Ce fichier lit les données téléchargées par collect.sh (data/stations.json) et les transforme en un tableau exploitable par l'application (une ligne par station).
+Pour chaque station, il récupère l'adresse, la ville, le code postal et les coordonnées GPS, en convertissant celles-ci au bon format et en excluant les stations sans coordonnées.
+Il extrait également le prix de chaque carburant, en ignorant les prix à zéro.
+Enfin il définit 2 fonctions utilisées pour l'application : 
+- stations_avec_carburant qui ne garde que les stations qui vendent le carburant choisit par l'automobiliste.
+- extremes_france qui trouve la station la moins chère et la plus chère de France pour le carburant choisit.
+"""
 
 import json
 import os
@@ -63,8 +70,10 @@ def stations_avec_carburant(df, carburant):
 
 
 def extremes_france(df, carburant):
-    """Renvoie (station la moins chère, station la plus chère) de France pour un carburant."""
+    """Renvoie (station la moins chère, station la plus chère) de France pour un carburant, ou (None, None)."""
     stations = stations_avec_carburant(df, carburant)
+    if stations.empty:
+        return None, None
     moins_chere = stations.loc[stations[carburant].idxmin()]
     plus_chere = stations.loc[stations[carburant].idxmax()]
     return moins_chere, plus_chere

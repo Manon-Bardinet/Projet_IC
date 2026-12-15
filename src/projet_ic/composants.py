@@ -1,4 +1,9 @@
-"""Morceaux d'interface : style, cartes HTML et carte interactive."""
+"""
+Ce fichier regroupe les éléments visuels de l'application, que main.py n'a plus qu'à assembler. 
+Il met en forme les prix et attribue à chaque station une couleur selon son prix (vert, orange ou rouge). 
+Il construit les encadrés des stations les moins et plus chères de France, la liste des résultats avec un lien d'itinéraire, et la carte interactive avec la zone de recherche et une légende.
+"""
+
 
 from html import escape
 from math import cos, radians

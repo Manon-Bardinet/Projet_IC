@@ -16,6 +16,6 @@ echo "1/2 Installation des dépendances Python..."
 uv sync --frozen
 
 echo "2/2 Premier téléchargement des prix..."
-./scripts/fetch_prices.sh
+./scripts/collect.sh
 
 echo "Installation terminée. Lancez l'application avec : ./run.sh"

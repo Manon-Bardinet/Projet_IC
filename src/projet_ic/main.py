@@ -1,7 +1,5 @@
 """Interface Streamlit : trouver le carburant le moins cher autour de soi."""
 
-import subprocess
-
 import streamlit as st
 from streamlit_folium import st_folium
 
@@ -13,7 +11,7 @@ from projet_ic.composants import (
     vignette_station,
 )
 from projet_ic.data_loader import CARBURANTS, DATA_FILE, charger_stations, extremes_france
-from projet_ic.geo import geocoder, stations_proches
+from projet_ic.geo import ServiceIndisponible, geocoder, stations_proches
 
 st.set_page_config(page_title="Carburant moins cher", page_icon="⛽", layout="wide")
 charger_css()
@@ -33,7 +31,7 @@ st.markdown(
 )
 
 if not DATA_FILE.exists():
-    st.error("Pas encore de données : lance d'abord ./scripts/fetch_prices.sh")
+    st.error("Pas encore de données : lance d'abord ./scripts/collect.sh")
     st.stop()
 df = donnees()
 
@@ -55,7 +53,7 @@ with col_recherche, st.container(key="bloc_recherche"):
             st.session_state["lieu"] = geocoder(recherche) if recherche.strip() else None
             if st.session_state["lieu"] is None:
                 st.warning("Adresse, ville ou code postal introuvable.")
-        except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+        except ServiceIndisponible:
             st.error("Le service de géocodage ne répond pas, réessaie dans un instant.")
 
     col_carburant, col_rayon = st.columns([2, 1])
@@ -70,11 +68,11 @@ with col_jour, st.container(key="bloc_jour"):
     col_vert.markdown(carte_extreme(moins_chere, carburant, plus_chere=False), unsafe_allow_html=True)
     col_rouge.markdown(carte_extreme(plus_chere, carburant, plus_chere=True), unsafe_allow_html=True)
     st.caption(f"Dans toute la France, pour le {carburant}.")
- 
+
 # ---------- Ligne 2 : liste des stations et carte ----------
 lieu = st.session_state.get("lieu")
 if lieu is None:
-    st.info("Saisis une ville ou un code postal, puis clique sur Rechercher.")
+    st.info("Saisis une adresse, une ville ou un code postal, puis clique sur Rechercher.")
     st.stop()
 latitude, longitude, nom = lieu
 

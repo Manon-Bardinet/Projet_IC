@@ -20,13 +20,17 @@ RUN uv sync --frozen --no-install-project --no-dev
 
 # 2) Puis le code du projet
 COPY . .
-RUN uv sync --frozen --no-dev && chmod +x scripts/*.sh
+RUN uv sync --frozen --no-dev && chmod +x scripts/*.sh run.sh
 
+# Streamlit accessible depuis l'extérieur du conteneur, sans ouvrir de navigateur
 ENV PATH="/app/.venv/bin:$PATH" \
-    DATA_DIR=/app/data
+    DATA_DIR=/app/data \
+    STREAMLIT_SERVER_ADDRESS=0.0.0.0 \
+    STREAMLIT_SERVER_HEADLESS=true
 
 EXPOSE 8501
 HEALTHCHECK --interval=30s --timeout=5s --start-period=60s \
     CMD curl --fail http://localhost:8501/_stcore/health || exit 1
 
-ENTRYPOINT ["./scripts/entrypoint.sh"]
+# Le même script qu'en local lance l'appli et la mise à jour des prix
+CMD ["./run.sh"]

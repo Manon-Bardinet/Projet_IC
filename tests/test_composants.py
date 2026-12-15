@@ -18,3 +18,6 @@ def test_couleurs_par_tiers():
 def test_couleurs_sans_station():
     vide = pd.DataFrame({"Gazole": []})
     assert ajouter_couleurs(vide, "Gazole").empty
+
+def test_format_prix():
+    assert format_prix(1.975) == "1,975 €/L"

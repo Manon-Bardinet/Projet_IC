@@ -47,3 +47,10 @@ def test_geocoder_lit_la_reponse(monkeypatch):
 def test_geocoder_introuvable(monkeypatch):
     monkeypatch.setattr(subprocess, "run", faux_script({"features": []}))
     assert geo.geocoder("zzzz") is None
+
+def test_geocoder_service_indisponible(monkeypatch):
+    def panne(*args, **kwargs):
+        raise subprocess.TimeoutExpired(cmd="locate.sh", timeout=15)
+    monkeypatch.setattr(subprocess, "run", panne)
+    with pytest.raises(geo.ServiceIndisponible):
+        geo.geocoder("Tours")

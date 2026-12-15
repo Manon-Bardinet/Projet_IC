@@ -27,16 +27,16 @@ Les données sont récupérées à partir d'API mises à disposition gratuitemen
 | Source | Fournisseur | Rôle dans l'appli | Mise à jour |
 |---|---|---|---|
 | [Prix des carburants en France – flux instantané v2](https://data.economie.gouv.fr/explore/dataset/prix-des-carburants-en-france-flux-instantane-v2/) | Ministère de l'Économie | Récupération des prix et de la localisation des stations-service | Toutes les 10 min environ |
-| [API Adresse](https://api-adresse.data.gouv.fr) | État (data.gouv.fr) | Conversion d’une adresse ou d’une ville en coordonnées GPS | En temps réel |
+| [Géoplateforme – géocodage](https://geoservices.ign.fr/documentation/services/services-geoplateforme/geocodage) | IGN | Conversion d'une adresse, d'une ville ou d'un code postal en coordonnées GPS | En temps réel |
 
 
 ## Lancer l'application avec Docker
 
 1. Prérequis : [Docker Desktop](https://www.docker.com/products/docker-desktop/) doit être installé et lancé
 2. Lancer l'application dans un terminal
-  ```bash
-  docker run -p 8501:8501 -v carburant_data:/app/data manonbardinet/carburant-app:latest
-  ```
+   ```bash
+   docker run -p 8501:8501 -v carburant_data:/app/data manonbardinet/carburant-app:latest
+   ```
 3. Ouvrir http://localhost:8501 dans un navigateur
 4. Pour arrêter l'application : `Ctrl + C`.
 
@@ -73,9 +73,8 @@ Les données sont téléchargées automatiquement au démarrage. Si le télécha
 │   ├── geo.py
 │   └── style.css
 ├── scripts/
-│   ├── fetch_prices.sh
-│   ├── geocode.sh
-│   └── entrypoint.sh
+│   ├── collect.sh
+│   ├── locate.sh
 ├── tests/
 │   ├── test_data_loader.py
 │   ├── test_geo.py
@@ -88,7 +87,6 @@ Les données sont téléchargées automatiquement au démarrage. Si le télécha
 ├── install.sh
 ├── run.sh
 ├── Dockerfile
-├── docker-compose.yml
 ├── pyproject.toml
 ├── uv.lock
 └── DICTIONNAIRE_DONNEES.md

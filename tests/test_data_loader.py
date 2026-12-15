@@ -64,3 +64,7 @@ def test_extremes_france(tmp_path):
     moins_chere, plus_chere = extremes_france(df, "Gazole")
     assert moins_chere["id"] == 2
     assert plus_chere["id"] == 3
+
+def test_extremes_france_sans_station(tmp_path):
+    df = charger_stations(ecrire_stations(tmp_path, [station(1, {"Gazole": 1.9})]))
+    assert extremes_france(df, "GPLc") == (None, None)

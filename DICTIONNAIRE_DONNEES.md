@@ -7,7 +7,7 @@
 | Producteur | Ministère de l'Économie, via data.economie.gouv.fr |
 | Jeu de données | Prix des carburants en France – flux instantané (v2) |
 | Licence | Licence Ouverte / Etalab |
-| Mise à jour | En continu par les stations ; téléchargé toutes les heures par `scripts/fetch_prices.sh` |
+| Mise à jour | En continu par les stations ; téléchargé toutes les heures par `scripts/collect.sh` |
 | Fichier local | `data/stations.json` (environ 9 800 stations, 47 colonnes) |
 
 ## Colonnes utilisées par l'application
@@ -43,5 +43,5 @@ Carburants obtenus : **Gazole, SP95, SP98, E10, E85, GPLc** (prix en €/L, vide
 | | |
 |---|---|
 | API | Géoplateforme IGN : `https://data.geopf.fr/geocodage/search` |
-| Appelée par | `scripts/geocode.sh` |
+| Appelée par | `scripts/locate.sh` |
 | Réponse utilisée | `features[0].geometry.coordinates` (dans l'ordre **[longitude, latitude]**) et `features[0].properties.label` (nom affiché) |
